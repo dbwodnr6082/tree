@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>왕초보 개발자 튜토리얼</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+3:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- CodeMirror CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/material-ocean.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- W3Schools TOP NAVBAR -->
+  <header class="w3-topnav">
+    <div class="w3-nav-left">
+      <!-- W3Schools Logo -->
+      <div class="w3-logo" onclick="switchCourse(0)">
+        <svg viewBox="0 0 150 150" class="logo-svg">
+          <circle cx="75" cy="75" r="70" fill="#04AA6D"></circle>
+          <text x="75" y="80" fill="white" font-size="32" font-family="'Source Sans 3', sans-serif" font-weight="900"
+            text-anchor="middle">왕초보</text>
+          <text x="75" y="115" fill="white" font-size="22" font-family="'Source Sans 3', sans-serif" font-weight="800"
+            text-anchor="middle">개발자</text>
+        </svg>
+      </div>
+      <nav class="w3-nav-links">
+        <button class="mega-menu-btn" id="mega-menu-trigger" style="margin-right: 10px;">
+          <i class="fa-solid fa-graduation-cap"></i> 학습 과목 선택 <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <button class="home-nav-btn" id="btn-go-home">
+          <i class="fa-solid fa-house"></i> 학습 홈
+        </button>
+      </nav>
+    </div>
+    <div class="w3-nav-right">
+      <button class="nav-guide-btn" id="tour-start-btn" title="사용법 가이드">
+        <i class="fa-solid fa-circle-question"></i> 가이드
+      </button>
+    </div>
+  </header>
+
+  <!-- INTERACTIVE GAME TUTORIAL TOUR OVERLAY -->
+  <div class="tour-overlay" id="tour-overlay">
+    <div class="tour-highlight-mask" id="tour-highlight-mask"></div>
+    <div class="tour-bubble" id="tour-bubble">
+      <div class="tour-bubble-header">
+        <span class="tour-step-badge" id="tour-step-badge">1 / 4</span>
+        <button class="tour-skip-btn" id="tour-skip-btn">건너뛰기</button>
+      </div>
+      <div class="tour-bubble-body">
+        <h3 id="tour-title">과목 선택 메뉴</h3>
+        <p id="tour-desc">설명이 여기에 나타납니다.</p>
+      </div>
+      <div class="tour-bubble-footer">
+        <button class="tour-nav-btn prev" id="tour-prev-btn">이전</button>
+        <button class="tour-nav-btn next" id="tour-next-btn">다음</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEGA MENU OVERLAY LAYER -->
+  <div class="mega-menu-overlay" id="mega-menu-overlay">
+    <div class="mega-menu-container">
+      <div class="mega-menu-header">
+        <h2><i class="fa-solid fa-book-open-reader"></i> 교육 과목 전체보기</h2>
+        <div class="mega-menu-search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="mega-menu-search" placeholder="배우고 싶은 과목을 검색해 보세요... (예: Python, Git)">
+        </div>
+        <button class="mega-menu-close" id="mega-menu-close-btn">&times;</button>
+      </div>
+      <div class="mega-menu-grid" id="mega-menu-grid">
+        <!-- JS가 40대 과목을 그룹별로 동적 렌더링 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- W3Schools SUB NAVBAR -->
+  <div class="w3-subnav">
+    <span class="subnav-title" id="subnav-current-subject">HTML 튜토리얼</span>
+  </div>
+
+  <!-- 메인 레이아웃 -->
+  <div class="app-wrapper">
+
+    <!-- W3Schools LEFT SIDEBAR -->
+    <aside class="toc-sidebar">
+      <nav class="toc-nav" id="toc-nav">
+        <!-- JS가 세부 목차 트리 생성 -->
+      </nav>
+    </aside>
+
+    <!-- W3Schools MAIN READING CONTAINER -->
+    <main class="textbook-main">
+      <div class="textbook-container">
+
+        <!-- 현재 브레드크럼 -->
+        <div class="breadcrumb" id="breadcrumb">
+          HTML 튜토리얼 &gt; HTML 소개
+        </div>
+
+        <!-- 튜토리얼 본문 영역 -->
+        <article class="lesson-content" id="lesson-content">
+          <!-- 튜토리얼 텍스트가 삽입됩니다. -->
+        </article>
+
+        <!-- 이전/다음 탐색 버튼 -->
+        <div class="lesson-actions" id="lesson-actions">
+          <button id="btn-prev-chapter" class="btn-w3-nav">
+            ❮ 이전 단원
+          </button>
+          <button id="btn-next-chapter" class="btn-w3-nav">
+            다음 단원 ❯
+          </button>
+        </div>
+
+        <!-- W3Schools 푸터 -->
+        <footer class="w3-content-footer">
+          <p>© 1999-2026 W3Schools. All rights reserved. 한국어 번역판 (광고 없음)</p>
+        </footer>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- "Try it Yourself" W3Schools 오리지널 에디터 오버레이 -->
+  <div class="editor-overlay" id="editor-overlay">
+    <div class="overlay-container">
+      <div class="overlay-header">
+        <div class="overlay-title">
+          <span class="w3-try-badge">직접 해보기 v1.0</span>
+          <span id="overlay-filename" class="w3-file-badge">index.html</span>
+          <button id="btn-toggle-mission" class="btn-w3-mission-toggle active">
+            <i class="fa-solid fa-lightbulb"></i> 실습 가이드 & 미션 💡
+          </button>
+          <button id="btn-overlay-tour" class="btn-w3-mission-toggle"
+            style="background-color: #dbeafe; color: #1e40af; border-color: #bfdbfe; margin-left: 8px;">
+            <i class="fa-solid fa-compass"></i> 에디터 사용법 가이드 🧭
+          </button>
+        </div>
+        <div class="overlay-actions">
+          <button id="btn-run-code" class="btn-w3-run">실행 ❯</button>
+          <button id="btn-close-overlay" class="btn-w3-close">닫기 ✕</button>
+        </div>
+      </div>
+
+      <!-- W3Schools Try it Editor Workspace -->
+      <div class="overlay-workspace" id="overlay-workspace-code">
+        <!-- 가장 왼쪽: 미션 및 가이드 도우미 패널 (토글 가능) -->
+        <div class="workspace-pane mission-pane active" id="workspace-mission-panel">
+          <div class="mission-header">
+            <h3><i class="fa-solid fa-bullseye"></i> 코딩 퀘스트 미션</h3>
+            <span class="mission-status-badge pending" id="mission-status-badge">도전 중 ⚔️</span>
+          </div>
+          <div class="mission-body">
+            <p class="mission-desc" id="mission-desc">코드를 수정하여 결과를 확인해 보세요.</p>
+            <div class="mission-tip-box">
+              <h5>💡 힌트 & 가이드</h5>
+              <p id="mission-hint">팁이 여기에 표시됩니다.</p>
+            </div>
+            <!-- 👨‍🏫 선생님의 친절한 1:1 과외 설명 피드백 카드 -->
+            <div class="teacher-explanation-card" id="teacher-explanation-box" style="display: none;">
+              <h5><i class="fa-solid fa-chalkboard-user"></i> 👨‍🏫 왕초보 선생님의 1:1 과외 해설</h5>
+              <p id="teacher-explanation-text">코드가 작동하는 원리 설명이 여기에 표시됩니다.</p>
+            </div>
+          </div>
+          <div class="mission-footer">
+            <button class="btn-cheat-code" id="btn-cheat-code">
+              <i class="fa-solid fa-bolt"></i> 예시 코드 입력 ⚡
+            </button>
+          </div>
+        </div>
+
+        <!-- 중간: 코드 입력 창 -->
+        <div class="workspace-pane editor-pane" id="workspace-editor-pane">
+          <textarea id="overlay-textarea"></textarea>
+        </div>
+
+        <!-- 오른쪽: 결과 렌더링 창 -->
+        <div class="workspace-pane result-pane" id="workspace-result-pane">
+          <!-- 웹 Iframe 미리보기 -->
+          <iframe id="overlay-iframe" title="W3Schools 실행 결과" style="display:none;"></iframe>
+          <!-- 일반 언어 가상 콘솔 -->
+          <div id="overlay-console" class="overlay-console"></div>
+        </div>
+      </div>
+
+      <!-- ===== 타입 B: 가상 터미널 패널 (Linux, Git, Docker, K8s) ===== -->
+      <div class="overlay-workspace terminal-workspace" id="overlay-workspace-terminal" style="display:none;">
+        <div class="terminal-mission-panel">
+          <div class="mission-header">
+            <h3><i class="fa-solid fa-terminal"></i> 터미널 퀘스트</h3>
+            <span class="mission-status-badge pending" id="terminal-status-badge">도전 중 ⚔️</span>
+          </div>
+          <div class="mission-body">
+            <p class="mission-desc" id="terminal-mission-desc">명령어를 입력하세요.</p>
+            <div class="mission-tip-box" style="background-color: #334155; border: 1px solid #475569; color: #f1f5f9; padding: 12px; border-radius: 8px; margin-top: 20px;">
+              <h5 style="color: #fbbf24; margin: 0 0 8px 0;">💡 힌트</h5>
+              <p id="terminal-mission-hint" style="margin: 0; color: #cbd5e1;">힌트가 여기에 표시됩니다.</p>
+            </div>
+            <div class="terminal-progress" style="margin-top:16px;">
+              <span id="terminal-progress-label" style="font-size:0.8rem;color:#94a3b8;">0 / 0 완료</span>
+              <div class="terminal-progress-bar"><div id="terminal-progress-fill"></div></div>
+            </div>
+          </div>
+          <div class="mission-footer">
+            <button class="btn-cheat-code" id="btn-terminal-hint" style="background-color: #3b82f6; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%;">
+              <i class="fa-solid fa-bolt"></i> 정답 보기 ⚡
+            </button>
+          </div>
+        </div>
+        <div class="terminal-emulator-panel">
+          <div class="terminal-header">
+            <span class="terminal-dot" style="background:#ff5f57; cursor:pointer;" onclick="document.getElementById('btn-close-overlay').click()" title="터미널 닫기"></span>
+            <span class="terminal-dot" style="background:#febc2e;"></span>
+            <span class="terminal-dot" style="background:#28c840;"></span>
+            <span class="terminal-title" id="terminal-title">bash — 가상 터미널</span>
+          </div>
+          <div class="terminal-output" id="terminal-output"></div>
+          <div class="terminal-input-row">
+            <span class="terminal-prompt" id="terminal-prompt">$ </span>
+            <input type="text" class="terminal-input" id="terminal-input"
+              placeholder="명령어를 입력하고 Enter를 누르세요..."
+              autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 타입 D: 객관식 퀴즈 패널 (AI, 알고리즘, 네트워크, LLM, RAG) ===== -->
+      <div class="overlay-workspace quiz-workspace" id="overlay-workspace-quiz" style="display:none;">
+        <div class="quiz-sidebar">
+          <div class="mission-header">
+            <h3><i class="fa-solid fa-brain"></i> 개념 퀴즈</h3>
+            <span class="mission-status-badge pending" id="quiz-status-badge">도전 중 ⚔️</span>
+          </div>
+          <div class="quiz-progress-info" style="margin-top:12px;">
+            <span id="quiz-progress-label" style="font-size:0.85rem;color:#64748b;">문제 1 / 10</span>
+            <div class="terminal-progress-bar" style="margin-top:6px;"><div id="quiz-progress-fill" style="width:10%;"></div></div>
+          </div>
+          <div class="quiz-score-box">
+            <span>현재 점수</span>
+            <strong id="quiz-score">0</strong>점
+          </div>
+          <div class="mission-tip-box" style="margin-top:16px; background-color: #334155; border: 1px solid #475569; color: #f1f5f9; padding: 12px; border-radius: 8px;">
+            <h5 style="color: #fbbf24; margin: 0 0 8px 0;">💡 학습 포인트</h5>
+            <p id="quiz-learn-point" style="margin: 0; color: #cbd5e1;">문제를 풀며 개념을 익혀보세요!</p>
+          </div>
+        </div>
+        <div class="quiz-main-panel">
+          <div class="quiz-question-box">
+            <div class="quiz-q-number" id="quiz-q-number">Q1</div>
+            <p class="quiz-question-text" id="quiz-question-text">문제가 여기에 표시됩니다.</p>
+          </div>
+          <div class="quiz-options-grid" id="quiz-options-grid">
+            <!-- JS가 동적으로 4지선다 옵션 생성 -->
+          </div>
+          <div class="quiz-feedback-box" id="quiz-feedback-box" style="display:none;">
+            <p id="quiz-feedback-text"></p>
+          </div>
+          <div class="quiz-nav-row">
+            <button class="btn-quiz-next" id="btn-quiz-next" onclick="nextQuizQuestion()" style="display:none;">다음 문제 →</button>
+            <button class="btn-quiz-next btn-quiz-finish" id="btn-quiz-finish" onclick="finishQuiz()" style="display:none;">🎓 결과 보기</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- CodeMirror 라이브러리 및 주요 언어팩 CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/xml/xml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/sql/sql.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/clike/clike.min.js"></script>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

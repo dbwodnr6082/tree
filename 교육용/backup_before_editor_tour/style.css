@@ -1,0 +1,929 @@
+/* -------------------------------------------------------------
+ * W3Schools Signature Theme Stylesheet (100% Replication, No Ads)
+ * ------------------------------------------------------------- */
+
+:root {
+  --w3-green: #04AA6D;
+  --w3-green-hover: #059862;
+  --w3-dark-nav: #282A35;
+  --w3-subnav-bg: #E7E9EB;
+  --w3-sidebar-bg: #ffffff;
+  --w3-body-bg: #ffffff;
+  --w3-border-color: #e3e6e8;
+  
+  --w3-text-dark: #1F2937;
+  --w3-text-muted: #555555;
+  
+  --font-w3: "Source Sans 3", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --font-code: "Fira Code", Courier New, Courier, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-w3);
+  background-color: var(--w3-body-bg);
+  color: var(--w3-text-dark);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+/* --------------------------------------
+ * 1. Top Navbar (w3schools Brand Header)
+ * -------------------------------------- */
+.w3-topnav {
+  height: 52px;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--w3-border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  flex-shrink: 0;
+  z-index: 100;
+}
+
+.w3-nav-left {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+  flex: 1;
+}
+
+.w3-logo {
+  height: 40px;
+  width: 40px;
+  cursor: pointer;
+  margin-right: 20px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.logo-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.w3-nav-links {
+  display: flex;
+  height: 100%;
+  align-items: center;
+}
+
+/* Mega Menu Trigger Button */
+.mega-menu-btn {
+  background-color: var(--w3-green);
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  font-family: var(--font-w3);
+}
+
+.mega-menu-btn:hover {
+  background-color: var(--w3-green-hover);
+}
+
+.mega-menu-btn:active {
+  transform: scale(0.97);
+}
+
+/* Mega Menu Overlay Screen */
+.mega-menu-overlay {
+  position: fixed;
+  top: 52px;
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 52px);
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.mega-menu-overlay.open {
+  display: block;
+  opacity: 1;
+}
+
+/* Mega Menu Content Box */
+.mega-menu-container {
+  background-color: #ffffff;
+  width: 100%;
+  max-height: 85%;
+  overflow-y: auto;
+  border-bottom: 3px solid var(--w3-green);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  animation: slideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 24px 32px 40px 32px;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-15px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.mega-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--w3-border-color);
+  padding-bottom: 12px;
+}
+
+.mega-menu-header h2 {
+  font-size: 20px;
+  color: var(--w3-dark-nav);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mega-menu-close {
+  background: none;
+  border: none;
+  font-size: 32px;
+  color: var(--w3-text-muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+  line-height: 1;
+}
+
+.mega-menu-close:hover {
+  color: #ff4b4b;
+}
+
+/* Grid for Groups */
+.mega-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.menu-group {
+  background-color: #f8fafc;
+  border: 1px solid var(--w3-border-color);
+  border-radius: 8px;
+  padding: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-group:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.menu-group-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--w3-green);
+  border-bottom: 2px solid var(--w3-green);
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-group-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.menu-item-link {
+  font-size: 14px;
+  color: #334155;
+  text-decoration: none;
+  padding: 6px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu-item-link:hover {
+  background-color: #e2e8f0;
+  color: #000000;
+  font-weight: 600;
+}
+
+.menu-item-link.active {
+  background-color: var(--w3-dark-nav);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.w3-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-icon-btn {
+  background: none;
+  border: none;
+  color: #000000;
+  font-size: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+.nav-icon-btn:hover {
+  background-color: #f1f1f1;
+}
+
+.btn-w3-login {
+  background-color: var(--w3-green);
+  color: white;
+  border: none;
+  padding: 8px 24px;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 10px;
+}
+.btn-w3-login:hover {
+  background-color: var(--w3-green-hover);
+}
+
+/* --------------------------------------
+ * 2. Sub Navbar (TUTORIAL title bar)
+ * -------------------------------------- */
+.w3-subnav {
+  height: 40px;
+  background-color: var(--w3-dark-nav);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  font-family: var(--font-w3);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* --------------------------------------
+ * 3. App Wrapper & Left Sidebar
+ * -------------------------------------- */
+.app-wrapper {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 92px);
+}
+
+.toc-sidebar {
+  width: 230px;
+  background-color: #f1f1f1;
+  border-right: 1px solid var(--w3-border-color);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  height: 100%;
+}
+
+.toc-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 0;
+}
+
+.toc-list {
+  list-style: none;
+}
+
+.toc-item {
+  padding: 6px 24px 6px 16px;
+  font-size: 14.5px;
+  color: #000000;
+  cursor: pointer;
+  transition: background-color 0.1s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toc-item:hover {
+  background-color: var(--w3-subnav-bg);
+}
+
+.toc-item.active {
+  background-color: var(--w3-green);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.toc-item.completed {
+  font-weight: 600;
+}
+
+.toc-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--w3-border-color);
+  background-color: #f1f1f1;
+}
+
+.progress-info {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--w3-text-muted);
+  margin-bottom: 4px;
+}
+
+.progress-bar-bg {
+  height: 4px;
+  background-color: #cbd5e1;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--w3-green);
+  transition: width 0.3s ease;
+}
+
+/* --------------------------------------
+ * 4. Main Textbook Area (Clean & Readable)
+ * -------------------------------------- */
+.textbook-main {
+  flex: 1;
+  overflow-y: auto;
+  background-color: var(--w3-body-bg);
+  display: flex;
+  justify-content: center;
+}
+
+.textbook-container {
+  width: 100%;
+  max-width: 860px;
+  padding: 30px 40px 60px 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.breadcrumb {
+  font-size: 14px;
+  color: var(--w3-text-muted);
+  margin-bottom: 20px;
+}
+
+.lesson-content h1 {
+  font-size: 40px;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 20px;
+}
+
+.lesson-content h2 {
+  font-size: 26px;
+  font-weight: 500;
+  color: #000000;
+  margin: 35px 0 15px 0;
+}
+
+.lesson-content p {
+  font-size: 16.5px;
+  margin-bottom: 18px;
+  color: var(--w3-text-dark);
+  line-height: 1.8;
+}
+
+.lesson-content ul, .lesson-content ol {
+  margin: 0 0 20px 24px;
+  font-size: 16px;
+}
+
+.lesson-content li {
+  margin-bottom: 8px;
+}
+
+.lesson-content code {
+  font-family: var(--font-code);
+  background-color: #f1f1f1;
+  color: #c0392b;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+/* --------------------------------------
+ * 5. W3Schools Original Example Box
+ * -------------------------------------- */
+.example-card {
+  background-color: #E7E9EB;
+  border-radius: 5px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border: 1px solid var(--w3-border-color);
+}
+
+.example-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 15px;
+}
+
+.example-body {
+  background-color: #ffffff;
+  border-radius: 4px;
+  padding: 16px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  border-left: 4px solid var(--w3-green);
+}
+
+.example-body pre {
+  margin: 0;
+}
+
+.example-body code {
+  background-color: transparent;
+  color: #000000;
+  padding: 0;
+  font-size: 14.5px;
+}
+
+.btn-try {
+  background-color: var(--w3-green);
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.btn-try:hover {
+  background-color: var(--w3-green-hover);
+}
+
+/* Custom Callout Box */
+.alert-box {
+  background-color: #ffffcc; /* Soft yellow alert */
+  border-left: 4px solid var(--w3-green);
+  padding: 18px;
+  font-size: 15.5px;
+  margin-bottom: 24px;
+  border-radius: 0 4px 4px 0;
+}
+
+.diagram-box {
+  background-color: #f6f8fa;
+  border: 1px solid var(--w3-border-color);
+  padding: 15px;
+  border-radius: 4px;
+  font-family: var(--font-code);
+  font-size: 13.5px;
+  margin-bottom: 20px;
+  white-space: pre;
+}
+
+/* --------------------------------------
+ * 6. Navigation Buttons
+ * -------------------------------------- */
+.lesson-actions {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--w3-border-color);
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn-w3-nav {
+  background-color: var(--w3-green);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.btn-w3-nav:hover {
+  background-color: var(--w3-green-hover);
+}
+.btn-w3-nav:disabled {
+  background-color: #cbd5e1;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.w3-content-footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--w3-border-color);
+  font-size: 13px;
+  color: var(--w3-text-muted);
+  text-align: center;
+}
+
+/* --------------------------------------
+ * 7. "Try it Yourself" Overlay Workspace
+ * -------------------------------------- */
+.editor-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.6);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.editor-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.overlay-container {
+  width: 95vw;
+  height: 92vh;
+  background-color: #f1f1f1;
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: scale(0.97);
+  transition: transform 0.2s ease;
+}
+.editor-overlay.open .overlay-container {
+  transform: scale(1);
+}
+
+.overlay-header {
+  height: 52px;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--w3-border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.w3-try-badge {
+  background-color: #282a35;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 3px;
+  margin-right: 10px;
+}
+
+.w3-file-badge {
+  font-family: var(--font-code);
+  font-weight: 600;
+  color: var(--w3-text-muted);
+  font-size: 14.5px;
+}
+
+.btn-w3-run {
+  background-color: var(--w3-green);
+  color: #ffffff;
+  border: none;
+  padding: 8px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.15s;
+}
+.btn-w3-run:hover {
+  background-color: var(--w3-green-hover);
+}
+
+.btn-w3-close {
+  background-color: #f1f1f1;
+  border: 1px solid #ccc;
+  color: #000;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-left: 10px;
+}
+.btn-w3-close:hover {
+  background-color: #ddd;
+}
+
+/* Split workspace layout */
+.overlay-workspace {
+  flex: 1;
+  display: flex;
+  padding: 10px;
+  gap: 10px;
+  background-color: #f1f1f1;
+}
+
+.workspace-pane {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* CodeMirror styling override */
+.overlay-container .CodeMirror {
+  font-family: var(--font-code) !important;
+  font-size: 14.5px !important;
+  height: 100% !important;
+  border: 1px solid #ccc !important;
+  border-radius: 4px;
+}
+
+#overlay-iframe {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #ccc;
+  background-color: #ffffff;
+  border-radius: 4px;
+}
+
+.overlay-console {
+  width: 100%;
+  height: 100%;
+  background-color: #1e1e24;
+  color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 16px;
+  font-family: var(--font-code);
+  font-size: 14px;
+  overflow-y: auto;
+}
+
+.console-line {
+  padding: 3px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+}
+
+/* Mega Menu Search Box Styles */
+.mega-menu-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f1f5f9;
+  border: 1px solid var(--w3-border-color);
+  padding: 6px 12px;
+  border-radius: 20px;
+  width: 320px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.mega-menu-search-box:focus-within {
+  border-color: var(--w3-green);
+  box-shadow: 0 0 0 3px rgba(4, 170, 109, 0.15);
+  background-color: #ffffff;
+}
+
+.mega-menu-search-box i {
+  color: var(--w3-text-muted);
+  font-size: 14px;
+}
+
+.mega-menu-search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  color: var(--w3-text-dark);
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 768px) {
+  .mega-menu-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  
+  .mega-menu-search-box {
+    width: 100%;
+  }
+
+  .overlay-workspace {
+    flex-direction: column;
+  }
+
+  .workspace-pane {
+    height: 50%;
+  }
+}
+
+/* Nav Guide Button */
+.nav-guide-btn {
+  background-color: var(--w3-dark-nav);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.nav-guide-btn:hover {
+  background-color: #4b5563;
+}
+
+/* Interactive Tour Overlay */
+.tour-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 9999;
+  display: none;
+  pointer-events: none;
+}
+
+.tour-overlay.active {
+  display: block;
+  pointer-events: auto;
+}
+
+/* Mask to highlight the focused element */
+.tour-highlight-mask {
+  position: absolute;
+  border-radius: 6px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  pointer-events: none;
+  z-index: 10000;
+}
+
+/* Speech Bubble Tooltip Card */
+.tour-bubble {
+  position: absolute;
+  background-color: #ffffff;
+  border-radius: 8px;
+  width: 320px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  padding: 16px;
+  z-index: 10001;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  border-left: 5px solid var(--w3-green);
+}
+
+.tour-bubble-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.tour-step-badge {
+  font-size: 11px;
+  background-color: #f1f5f9;
+  color: var(--w3-text-muted);
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.tour-skip-btn {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: #ff4b4b;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tour-bubble-body h3 {
+  font-size: 16px;
+  color: var(--w3-dark-nav);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tour-bubble-body p {
+  font-size: 13.5px;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.tour-bubble-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+  border-top: 1px solid var(--w3-border-color);
+  padding-top: 10px;
+}
+
+.tour-nav-btn {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+}
+
+.tour-nav-btn.prev {
+  background-color: #f1f5f9;
+  color: var(--w3-text-dark);
+}
+
+.tour-nav-btn.next {
+  background-color: var(--w3-green);
+  color: white;
+}
+
+.tour-nav-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Subject Practice Guide Card */
+.subject-guide-card {
+  background-color: #f8fafc;
+  border-left: 5px solid var(--w3-green);
+  border-right: 1px solid #e2e8f0;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 18px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+.subject-guide-card h4 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: var(--w3-dark-nav);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subject-guide-card h4 i {
+  color: var(--w3-green);
+}
+
+.subject-guide-card p {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.subject-guide-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.subject-guide-card li {
+  font-size: 13.5px;
+  color: #4b5563;
+  margin-bottom: 5px;
+  line-height: 1.5;
+}
+
+.subject-guide-card li strong {
+  color: var(--w3-dark-nav);
+}
+
+
+
